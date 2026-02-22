@@ -1,0 +1,81 @@
+.acct-header { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px; }
+.acct-title { font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-0.5px; }
+.acct-sub { font-size:13px;color:var(--text-muted);margin-top:4px; }
+
+/* Summary strip */
+.acct-summary-strip {
+  display:flex;align-items:center;background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 28px;margin-bottom:24px;gap:0;
+}
+.acct-summary-item { flex:1;text-align:center; }
+.acct-summary-label { font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:6px; }
+.acct-summary-value { font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-0.5px; }
+.acct-summary-divider { width:1px;height:40px;background:var(--border);flex-shrink:0;margin:0 8px; }
+
+/* Groups */
+.acct-group { margin-bottom:24px; }
+.acct-group-header {
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:12px;padding:0 4px;
+}
+.acct-group-left { display:flex;align-items:center;gap:10px; }
+.acct-group-icon {
+  width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.acct-group-label { font-size:14px;font-weight:600; }
+.acct-group-count {
+  background:rgba(255,255,255,0.06);border-radius:20px;
+  padding:2px 8px;font-size:11px;color:var(--text-muted);
+}
+.acct-group-total { font-size:14px;font-weight:600; }
+
+/* Account cards grid */
+.acct-cards { display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px; }
+.acct-card {
+  background:var(--bg-card);border:1px solid var(--border);border-top-width:3px;
+  border-radius:var(--radius);padding:18px;
+  transition:border-color 0.2s,transform 0.2s;animation:fadeUp 0.4s ease-out both;
+}
+.acct-card:hover { border-color:rgba(255,255,255,0.12);transform:translateY(-2px); }
+.acct-card-top { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px; }
+.acct-card-name { font-size:14px;font-weight:600;flex:1; }
+.acct-card-actions { display:flex;gap:4px;opacity:0;transition:opacity 0.2s; }
+.acct-card:hover .acct-card-actions { opacity:1; }
+.acct-action-btn {
+  width:26px;height:26px;border-radius:6px;border:1px solid var(--border);
+  background:transparent;color:var(--text-secondary);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;
+}
+.acct-action-btn:hover { background:rgba(255,255,255,0.06);color:var(--text-primary); }
+.acct-action-del:hover { background:var(--danger-dim);color:var(--danger);border-color:var(--danger); }
+.acct-card-institution { font-size:11px;color:var(--text-muted);margin-bottom:14px; }
+.acct-card-balance { font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-0.5px;margin-bottom:14px; }
+.acct-card-footer { display:flex;justify-content:space-between;align-items:center; }
+.acct-card-type-badge { font-size:11px;font-weight:500;padding:3px 10px;border-radius:6px; }
+.acct-card-currency { font-size:11px;color:var(--text-muted); }
+
+/* Color picker */
+.acct-color-row { display:flex;gap:8px;align-items:center;flex-wrap:wrap; }
+.acct-color-swatch {
+  width:28px;height:28px;border-radius:6px;border:2px solid transparent;
+  cursor:pointer;transition:transform 0.15s,border-color 0.15s;flex-shrink:0;
+}
+.acct-color-swatch:hover { transform:scale(1.15); }
+.acct-color-swatch.selected { border-color:var(--text-primary);transform:scale(1.15); }
+.acct-color-custom {
+  width:28px;height:28px;border-radius:6px;border:1px solid var(--border);
+  padding:2px;background:var(--bg-card);cursor:pointer;
+}
+
+/* Responsive */
+@media(max-width:768px) {
+  .acct-header { flex-direction:column;gap:16px; }
+  .acct-summary-strip { flex-wrap:wrap;gap:16px;padding:16px; }
+  .acct-summary-divider { display:none; }
+  .acct-summary-item { min-width:calc(50% - 8px); }
+  .acct-cards { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:480px) {
+  .acct-cards { grid-template-columns:1fr; }
+}
